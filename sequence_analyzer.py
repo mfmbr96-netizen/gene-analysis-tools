@@ -34,3 +34,10 @@ def translate(sequence):
         if aa == '*': #stop codon
             break
     return ''.join(protein)
+
+if __name__== "__main__":
+    test_seq = "ATGTTTTAA"
+    print(f"Original: {test_seq}")
+    print(f"GC content: {gc_content(test_seq):.1f}%")
+    print(f"Reverse complement: {reverse_complement(test_seq)}") 
+    print(f"Translation: {translate(test_seq)}")
