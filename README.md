@@ -11,3 +11,8 @@ from sequence_analyzer import gc_content
 seq = "ATGCATGC"
 gc = gc_content(seq)
 print(f"GC content: {gc:.1f}%")
+
+## Installation
+```bash
+git clone https://github.com/mfmbr96-netizen/gene-analysis-tools.git
+cd gene-analysis-tools
