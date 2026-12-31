@@ -13,4 +13,7 @@ def reverse_complement(sequence):
 
 if __name__=="__main__":
     test_seq = "ATGCATGCATGC"
+    print(f"Original: {test_seq}")
     print(f"GC content: {gc_content(test_seq):.1f}%")
+    print(f"Reverse complement: {reverse_complement(test_seq)}")
+    
