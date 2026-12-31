@@ -1,15 +1,16 @@
 def gc_content(sequence):
-    """"Calculate GC content of DNA sequence."""
+    """"Calculate GC content of DNA sequence.
+    Returns value between 0 and 100.
+    """
+    if len(sequence) == 0:
+        return 0
+    
     sequence = sequence.upper()
-<<<<<<< HEAD
     g_count = sequence.count('G')
     c_count = sequence.count('C')
     total = len(sequence)
     return (g_count + c_count) / total * 100
-=======
-    gc_count = sequence.count('G') + sequence.count('C')
-    return (gc_count / len(sequence)) * 100 if len(sequence) > 0 else 0
->>>>>>> improve-revcomp
+    
 
 def reverse_complement(sequence):
     """"Return the reverse complement of a DNA sequence"""
@@ -46,5 +47,17 @@ if __name__== "__main__":
     test_seq = "ATGTTTTAA"
     print(f"Original: {test_seq}")
     print(f"GC content: {gc_content(test_seq):.1f}%")
+    print(f"AT/GC ratio: {at_gc_ratio(test_seq):.2f}")
     print(f"Reverse complement: {reverse_complement(test_seq)}") 
     print(f"Translation: {translate(test_seq)}")
+
+
+def at_gc_ratio(sequence):
+    """Calculate ratio of AT content to GC content.
+    """
+    sequence = sequence.upper()
+    at_count = sequence.count('A') + sequence.count('T')
+    gc_count = sequence.count('G') + sequence.count('C')
+    if gc_count == 0:
+        return float('inf') if at_count > 0 else 0
+    return at_count / gc_count
