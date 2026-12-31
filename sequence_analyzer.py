@@ -1,10 +1,15 @@
 def gc_content(sequence):
     """"Calculate GC content of DNA sequence."""
     sequence = sequence.upper()
+<<<<<<< HEAD
     g_count = sequence.count('G')
     c_count = sequence.count('C')
     total = len(sequence)
     return (g_count + c_count) / total * 100
+=======
+    gc_count = sequence.count('G') + sequence.count('C')
+    return (gc_count / len(sequence)) * 100 if len(sequence) > 0 else 0
+>>>>>>> improve-revcomp
 
 def reverse_complement(sequence):
     """"Return the reverse complement of a DNA sequence"""
